@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식단 분석 · 2026.12.05</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+  :root { --bg:#f7f7f5;--card:#fff;--border:#e8e8e4;--text:#1a1a1a;--muted:#999;--green:#3d9e5f;--green-bg:#edf7f1;--yellow:#d4920a;--yellow-bg:#fdf6e3;--red:#d04040;--red-bg:#fdf0f0;--blue:#3a6fd4;--blue-bg:#eef3fd;--tag-bg:#f0f0ec; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding:28px 16px 60px;max-width:480px;margin:0 auto;}
+  .header{margin-bottom:20px;}
+  .date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;}
+  .date{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;}
+  .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+  .badge-active{background:var(--green-bg);color:var(--green);}
+  .badge-neutral{background:var(--tag-bg);color:#777;}
+  .subtitle{font-size:11px;color:var(--muted);margin-top:2px;}
+  .hero-banner{background:var(--green-bg);border:1px solid #b0ddc0;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .hero-icon{font-size:22px;}
+  .hero-text .ht{font-size:12px;font-weight:700;color:var(--green);margin-bottom:2px;}
+  .hero-text .hd{font-size:11px;color:#4a8a60;line-height:1.5;}
+  .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+  .summary-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;}
+  .summary-box .s-label{font-size:10px;color:var(--muted);margin-bottom:4px;}
+  .summary-box .s-value{font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:500;line-height:1;}
+  .summary-box .s-unit{font-size:9px;color:var(--muted);margin-top:2px;}
+  .s-ok .s-value{color:var(--green);} .s-warn .s-value{color:var(--yellow);} .s-bad .s-value{color:var(--red);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+  .card-title{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase;padding:14px 16px 10px;border-bottom:1px solid var(--border);font-family:'Noto Sans KR',sans-serif;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  thead th{padding:8px 12px;text-align:right;font-size:10px;font-weight:500;color:var(--muted);background:#fafaf8;border-bottom:1px solid var(--border);}
+  thead th:first-child{text-align:left;} thead th:nth-child(2){text-align:left;}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;text-align:right;color:#555;font-family:'Noto Sans KR',sans-serif;font-size:11px;}
+  tbody td:first-child{text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;}
+  tbody td:nth-child(2){text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#666;line-height:1.5;}
+  tbody tr:last-child td{border-bottom:none;}
+  tfoot td{padding:10px 12px;font-size:11px;font-weight:700;text-align:right;background:#fafaf8;border-top:1px solid var(--border);font-family:'Noto Sans KR',sans-serif;}
+  tfoot td:first-child{text-align:left;font-family:'Noto Sans KR',sans-serif;color:var(--text);}
+  tfoot td:nth-child(2){text-align:left;font-family:'Noto Sans KR',sans-serif;color:var(--muted);font-size:10px;font-weight:400;}
+  .feedback-wrap{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;}
+  .fb{border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.7;}
+  .fb-ok{background:var(--green-bg);color:#2a7048;} .fb-warn{background:var(--yellow-bg);color:#8a5f00;} .fb-tip{background:var(--blue-bg);color:#2a4a9a;}
+  .fb-head{font-weight:700;margin-bottom:4px;font-size:12px;}
+  .summary-footer{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;}
+  .summary-text{font-size:13px;color:#444;line-height:1.9;}
+  .highlight{color:var(--green);font-weight:700;}
+  .note{font-size:10px;color:var(--muted);padding:10px 16px;text-align:right;line-height:1.6;}
+  .progress{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:11px;color:#555;line-height:1.9;}
+  .progress b{color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-row">
+    <span class="date">2026.12.05 (토)</span>
+    <span class="badge badge-active">📅 기록 234일차</span>
+    <span class="badge badge-active">🏁 챌린지 27일차</span>
+    <span class="badge badge-neutral">🛌 운동 쉼</span>
+    <span class="badge badge-neutral">🍷 와인 1병(연말 행사)</span>
+    <span class="badge badge-active">☕ 커피 끊기 39일차</span>
+    <span class="badge badge-active">🙅 혼술 0 · 39일차</span>
+  </div>
+  <div class="subtitle">휴식일 기준 · 참고 목표 1300–1500kcal</div>
+</div>
+
+<div class="hero-banner">
+  <div class="hero-icon">🍷</div>
+  <div class="hero-text">
+    <div class="ht">연말 행사 와인이 하루 숫자를 올린 날</div>
+    <div class="hd">음식은 비교적 가볍게 먹었고, 칼로리가 올라간 건 대부분 와인 때문이야. 행사 자리라 사교 음주로 보고 혼술 카운트는 이어졌어.</div>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-box s-bad"><div class="s-label">칼로리</div><div class="s-value">~2,040</div><div class="s-unit">초과 (36%)</div></div>
+  <div class="summary-box s-warn"><div class="s-label">단백질</div><div class="s-value">~71g</div><div class="s-unit">미달 (5%)</div></div>
+  <div class="summary-box s-warn"><div class="s-label">탄수화물</div><div class="s-value">~156g</div><div class="s-unit">초과 (4%)</div></div>
+  <div class="summary-box s-warn"><div class="s-label">지방</div><div class="s-value">~63g</div><div class="s-unit">초과 (15%)</div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">식사 기록</div>
+  <table>
+    <thead><tr><th>구분</th><th>메뉴</th><th>탄수</th><th>단백</th><th>지방</th><th>kcal</th></tr></thead>
+    <tbody>
+      <tr><td>아침</td><td>마이프로틴 곡물라떼 쉐이크 1회분(물 150ml 기준)</td><td>~18g</td><td>~20g</td><td>~2g</td><td>~160</td></tr>
+      <tr><td>점심 (음식)</td><td>햄에그샌드위치 1/2조각 + 과일 + 쿠키 2조각 + 크래커 2개</td><td>~86g</td><td>~14g</td><td>~35g</td><td>~720</td></tr>
+      <tr><td>점심 (음주)</td><td>와인 1병(750ml, 연말 행사)</td><td>~15g</td><td>0g</td><td>0g</td><td>~600</td></tr>
+      <tr><td>저녁</td><td>만두국(만두 4개) + 수육(4명 쉐어, 1/4몫) + 배추·김치</td><td>~37g</td><td>~37g</td><td>~26g</td><td>~560</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>합계</td><td></td><td>~156g</td><td>~71g</td><td>~63g</td><td>~2,040</td></tr>
+      <tr><td>참고 목표</td><td style="font-size:10px;color:var(--muted)">휴식일</td><td style="color:var(--muted)">130–150</td><td style="color:var(--muted)">75–85</td><td style="color:var(--muted)">45–55</td><td style="color:var(--muted)">1300–1500</td></tr>
+    </tfoot>
+  </table>
+  <div class="note">* 가정: 마이프로틴 쉐이크는 라벨 값(160kcal, 탄수 18g, 단백질 20g, 지방 1.5g)을 썼고 물로 탄 걸로 봤어. 샌드위치 1/2조각은 약 95kcal, 과일(청포도·오렌지 약 100g)은 약 60kcal, 쿠키는 사진 기준으로 동그란 것 약 190kcal와 체크무늬 약 125kcal를 합쳐 315kcal로 봤어. 크래커는 알려준 값(1개 125kcal)에 탄수 약 13g, 지방 약 7g으로 추정했어. 와인은 종류를 몰라서 750ml 기준 약 600kcal로 봤어. 만두 4개와 국물·고명은 약 310kcal, 수육은 사진 기준으로 전체 약 350g의 1/4인 약 90g(약 225kcal)에 배추·김치를 더했어. 행사 음식이라 오차가 ±200kcal 정도 있어.</div>
+</div>
+
+<div class="card">
+  <div class="card-title">피드백</div>
+  <div class="feedback-wrap">
+    <div class="fb fb-ok">
+      <div class="fb-head">✅ 잘한 것</div>
+      아침을 쉐이크로 단백질부터 시작했고, 행사 점심에서도 샌드위치를 반 조각만 먹는 식으로 음식은 가볍게 조절했어. 저녁 수육은 4명이 나눠 먹었고 만두도 4개로 정리했어. 와인을 빼면 하루가 약 1,440kcal로 휴식일 목표 안이야. 쿠키와 크래커는 행사 음식이라 연말 과자 규칙에는 넣지 않았어.
+    </div>
+    <div class="fb fb-warn">
+      <div class="fb-head">🔧 참고할 것</div>
+      와인 1병이 약 600kcal로 하루의 30%라서, 칼로리가 목표를 36% 넘은 건 거의 술 때문이야. 술을 마신 날은 음식이 가벼운 만큼 단백질이 5% 모자랐어. 술을 많이 마신 날은 수분과 잠이 회복에 중요해서, 물을 충분히 마시고 쉬는 게 좋아.
+    </div>
+    <div class="fb fb-tip">
+      <div class="fb-head">💡 참고</div>
+      12/4와 12/5 이틀 쉬었으니 컨디션이 괜찮으면 다음 운동은 가볍게 재개해도 좋아. 내일 아침은 쉐이크에 계란 같은 단백질을 먼저 챙기면 균형이 돌아와.
+    </div>
+  </div>
+</div>
+
+<div class="summary-footer">
+  <div class="summary-text">
+    <span class="highlight">행사 날은 즐기고, 다음 날은 평소 리듬으로 돌아오면 돼.</span><br>
+    음식을 가볍게 조절한 게 오늘의 핵심이었어.
+  </div>
+</div>
+
+<div class="progress">
+  <b>12월 진행 (5일차) · 기록 234일차</b><br>
+  운동 3/5일 · 금주 3/5일(60%)<br>
+  🏁 100일 챌린지 27일차 (운동 16/27일, 종료일 2027.02.16)<br>
+  ☕ 커피 끊기 39일차 (연속 39일 · 누적 39일)<br>
+  🙅 혼술 0 39일차 (연속 39일 · 누적 39일) · 오늘 와인은 행사 자리
+</div>
+
+</body>
+</html>
