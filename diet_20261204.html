@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식단 분석 · 2026.12.04</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+  :root { --bg:#f7f7f5;--card:#fff;--border:#e8e8e4;--text:#1a1a1a;--muted:#999;--green:#3d9e5f;--green-bg:#edf7f1;--yellow:#d4920a;--yellow-bg:#fdf6e3;--red:#d04040;--red-bg:#fdf0f0;--blue:#3a6fd4;--blue-bg:#eef3fd;--tag-bg:#f0f0ec; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;padding:28px 16px 60px;max-width:480px;margin:0 auto;}
+  .header{margin-bottom:20px;}
+  .date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;}
+  .date{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;}
+  .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+  .badge-active{background:var(--green-bg);color:var(--green);}
+  .badge-neutral{background:var(--tag-bg);color:#777;}
+  .subtitle{font-size:11px;color:var(--muted);margin-top:2px;}
+  .hero-banner{background:var(--green-bg);border:1px solid #b0ddc0;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .hero-icon{font-size:22px;}
+  .hero-text .ht{font-size:12px;font-weight:700;color:var(--green);margin-bottom:2px;}
+  .hero-text .hd{font-size:11px;color:#4a8a60;line-height:1.5;}
+  .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+  .summary-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;}
+  .summary-box .s-label{font-size:10px;color:var(--muted);margin-bottom:4px;}
+  .summary-box .s-value{font-family:'Noto Sans KR',sans-serif;font-size:17px;font-weight:500;line-height:1;}
+  .summary-box .s-unit{font-size:9px;color:var(--muted);margin-top:2px;}
+  .s-ok .s-value{color:var(--green);} .s-warn .s-value{color:var(--yellow);} .s-bad .s-value{color:var(--red);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+  .card-title{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase;padding:14px 16px 10px;border-bottom:1px solid var(--border);font-family:'Noto Sans KR',sans-serif;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  thead th{padding:8px 12px;text-align:right;font-size:10px;font-weight:500;color:var(--muted);background:#fafaf8;border-bottom:1px solid var(--border);}
+  thead th:first-child{text-align:left;} thead th:nth-child(2){text-align:left;}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;text-align:right;color:#555;font-family:'Noto Sans KR',sans-serif;font-size:11px;}
+  tbody td:first-child{text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;}
+  tbody td:nth-child(2){text-align:left;font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#666;line-height:1.5;}
+  tbody tr:last-child td{border-bottom:none;}
+  tfoot td{padding:10px 12px;font-size:11px;font-weight:700;text-align:right;background:#fafaf8;border-top:1px solid var(--border);font-family:'Noto Sans KR',sans-serif;}
+  tfoot td:first-child{text-align:left;font-family:'Noto Sans KR',sans-serif;color:var(--text);}
+  tfoot td:nth-child(2){text-align:left;font-family:'Noto Sans KR',sans-serif;color:var(--muted);font-size:10px;font-weight:400;}
+  .feedback-wrap{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;}
+  .fb{border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.7;}
+  .fb-ok{background:var(--green-bg);color:#2a7048;} .fb-warn{background:var(--yellow-bg);color:#8a5f00;} .fb-tip{background:var(--blue-bg);color:#2a4a9a;}
+  .fb-head{font-weight:700;margin-bottom:4px;font-size:12px;}
+  .summary-footer{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;}
+  .summary-text{font-size:13px;color:#444;line-height:1.9;}
+  .highlight{color:var(--green);font-weight:700;}
+  .note{font-size:10px;color:var(--muted);padding:10px 16px;text-align:right;line-height:1.6;}
+  .progress{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:11px;color:#555;line-height:1.9;}
+  .progress b{color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-row">
+    <span class="date">2026.12.04 (금)</span>
+    <span class="badge badge-active">📅 기록 233일차</span>
+    <span class="badge badge-active">🏁 챌린지 26일차</span>
+    <span class="badge badge-neutral">😴 휴식 (피곤)</span>
+    <span class="badge badge-active">☕ 커피 끊기 38일차</span>
+    <span class="badge badge-active">🙅 혼술 0 · 38일차</span>
+  </div>
+  <div class="subtitle">휴식일 기준 · 참고 목표 1300–1500kcal</div>
+</div>
+
+<div class="hero-banner">
+  <div class="hero-icon">🍝</div>
+  <div class="hero-text">
+    <div class="ht">피곤해서 쉬고, 점심이 무거웠던 날</div>
+    <div class="hd">몸이 신호를 줄 때 쉬는 선택을 했어. 단백질은 목표를 채웠고, 지방이 많은 메뉴가 하루에 모였어.</div>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-box s-warn"><div class="s-label">칼로리</div><div class="s-value">~1,679</div><div class="s-unit">초과 (12%)</div></div>
+  <div class="summary-box s-ok"><div class="s-label">단백질</div><div class="s-value">~85g</div><div class="s-unit">달성</div></div>
+  <div class="summary-box s-warn"><div class="s-label">탄수화물</div><div class="s-value">~158g</div><div class="s-unit">초과 (5%)</div></div>
+  <div class="summary-box s-bad"><div class="s-label">지방</div><div class="s-value">~79g</div><div class="s-unit">초과 (44%)</div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">식사 기록</div>
+  <table>
+    <thead><tr><th>구분</th><th>메뉴</th><th>탄수</th><th>단백</th><th>지방</th><th>kcal</th></tr></thead>
+    <tbody>
+      <tr><td>아침</td><td>기록 없음(안 먹은 것으로 계산)</td><td>0g</td><td>0g</td><td>0g</td><td>0</td></tr>
+      <tr><td>점심</td><td>갑오징어버터파스타 1인분 + 하몽루꼴라 화덕피자 1조각 + 깔라마리 4조각</td><td>~109g</td><td>~45g</td><td>~48g</td><td>~1,060</td></tr>
+      <tr><td>간식</td><td>프로틴요거트 150g + 치아씨드 5g + 피넛버터파우더 10g + 무가당카카오 5g</td><td>~15g</td><td>~21g</td><td>~4g</td><td>~159</td></tr>
+      <tr><td>저녁</td><td>비밀 베이커리 루꼴라 샌드위치(크루아상)</td><td>~34g</td><td>~19g</td><td>~27g</td><td>~460</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>합계</td><td></td><td>~158g</td><td>~85g</td><td>~79g</td><td>~1,679</td></tr>
+      <tr><td>참고 목표</td><td style="font-size:10px;color:var(--muted)">휴식일</td><td style="color:var(--muted)">130–150</td><td style="color:var(--muted)">75–85</td><td style="color:var(--muted)">45–55</td><td style="color:var(--muted)">1300–1500</td></tr>
+    </tfoot>
+  </table>
+  <div class="note">* 가정: 아침은 기록이 없어서 먹지 않은 걸로 봤어. 갑오징어버터파스타는 사진이 없어서 1인분 기준(약 640kcal, 탄수 72g, 단백질 26g, 지방 27g)으로 추정했어. 화덕피자 1조각은 약 250kcal, 깔라마리 4조각은 소스를 조금 찍은 것까지 약 170kcal로 봤어. 루꼴라 샌드위치는 사진 기준으로 크루아상 빵에 햄, 치즈, 새싹류가 들어간 샌드위치 1개(두 쪽)로 보고 약 460kcal(탄수 34g, 단백질 19g, 지방 27g)로 추정했어. 외식과 빵집 메뉴라 오차가 ±150kcal 정도 있어. 파스타 양이 달랐거나 나눠 먹었다면 알려줘.</div>
+</div>
+
+<div class="card">
+  <div class="card-title">피드백</div>
+  <div class="feedback-wrap">
+    <div class="fb fb-ok">
+      <div class="fb-head">✅ 잘한 것</div>
+      3일 연속 운동한 뒤에 너무 피곤해서 쉬는 선택을 했어. 회복도 운동의 일부라서 잘한 판단이야. 단백질은 요거트 간식 덕분에 목표(75–85g)를 채웠고, 과자 없이 지나가서 연말 규칙도 지켜졌어.
+    </div>
+    <div class="fb fb-warn">
+      <div class="fb-head">🔧 참고할 것</div>
+      점심 한 끼가 약 1,060kcal로 하루의 63%를 차지했어. 버터 파스타, 하몽 피자, 튀김(깔라마리), 크루아상 샌드위치처럼 지방이 많은 메뉴가 하루에 모여서 지방이 휴식일 목표의 1.4배가 됐어. 칼로리는 목표보다 12%, 탄수는 5% 높아.
+    </div>
+    <div class="fb fb-tip">
+      <div class="fb-head">💡 참고</div>
+      다음에 외식이 겹치면 버터 파스타, 튀김, 피자 중 두 가지만 골라서 먹고 저녁은 샌드위치 대신 단백질 위주(계란, 요거트)로 가볍게 채우면 균형이 맞아. 피곤한 상태가 이틀 이상 이어지면 잠과 휴식을 먼저 챙겨줘.
+    </div>
+  </div>
+</div>
+
+<div class="summary-footer">
+  <div class="summary-text">
+    <span class="highlight">쉬는 날은 쉬는 것도 계획이야.</span><br>
+    다음 외식에서는 지방 많은 메뉴를 두 가지 안에서 골라보자.
+  </div>
+</div>
+
+<div class="progress">
+  <b>12월 진행 (4일차) · 기록 233일차</b><br>
+  운동 3/4일 · 금주 3/4일(75%)<br>
+  🏁 100일 챌린지 26일차 (운동 16/26일, 종료일 2027.02.16)<br>
+  ☕ 커피 끊기 38일차 (연속 38일 · 누적 38일)<br>
+  🙅 혼술 0 38일차 (연속 38일 · 누적 38일)
+</div>
+
+</body>
+</html>
